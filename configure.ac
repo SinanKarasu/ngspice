@@ -163,9 +163,9 @@ AC_ARG_ENABLE([sp],
 AC_ARG_ENABLE([relpath],
     [AS_HELP_STRING([--enable-relpath], [Enable relative paths for spinit etc. Default=no])])
 
-# --with-readline:  Includes GNU readline support into CLI.  Default is "yes".
+# --with-readline:  Includes GNU readline support into CLI.  Default is "no" in the Atlas fork.
 AC_ARG_WITH([readline],
-    [AS_HELP_STRING([--with-readline[=yes/no]], [Enable GNU readline support for CLI. Default=yes.])])
+    [AS_HELP_STRING([--with-readline[=yes/no]], [GNU readline is excluded in the Atlas fork.])])
 
 # --with-editline:  Includes BSD Editline support into CLI.  Default is "no".
 AC_ARG_WITH([editline],
@@ -187,9 +187,9 @@ AC_ARG_ENABLE([utf8],
 AC_ARG_ENABLE([shortcheck],
     [AS_HELP_STRING([--enable-shortcheck], [CMC QA check only for BSIM4/4])])
 
-# --with-fftw3: Use fftw3 for Fourier transforms.  Default is "yes".
+# --with-fftw3: excluded in the Atlas fork.
 AC_ARG_WITH([fftw3],
-    [AS_HELP_STRING([--with-fftw3[=yes/no]], [Use fftw3 for Fourier transforms. Default=yes.])])
+    [AS_HELP_STRING([--with-fftw3[=yes/no]], [FFTW is excluded in the Atlas fork.])])
 
 # --disable-klu: Do not use the KLU linear systems solver
 AC_ARG_ENABLE([klu],
@@ -288,6 +288,14 @@ AC_ARG_ENABLE([cmathtests],
 # --enable-help: try to force --ansi option to the compiler
 AC_ARG_ENABLE([help],
     [AS_HELP_STRING([--enable-help], [Force building nghelp (deprecated)])])
+
+# Atlas fork: do not silently acquire GPL runtime dependencies.
+AS_IF([test "x$with_readline" = xyes],
+      [AC_MSG_ERROR([GNU Readline is excluded from this fork; use editline or neither.])])
+AS_IF([test "x$with_fftw3" = xyes],
+      [AC_MSG_ERROR([FFTW is excluded from this fork.])])
+with_readline=no
+with_fftw3=no
 
 # readline and editline cannot both be enabled
 if test "x$with_editline" = xyes; then
@@ -1433,7 +1441,6 @@ AC_CONFIG_FILES([Makefile
                  src/xspice/enh/Makefile
                  src/xspice/idn/Makefile
                  src/xspice/verilog/Makefile
-                 src/xspice/vhdl/Makefile
                  src/osdi/Makefile
                  tests/Makefile
                  tests/bsim1/Makefile

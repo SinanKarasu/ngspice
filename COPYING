@@ -36,9 +36,9 @@ public domain
 
 ngspice/src/xspice
 public domain
-except for
+upstream exception:
 ngspice/src/xspice/icm/table
-GPLv2 or newer
+Removed in the Atlas fork (upstream: GPLv2 or newer)
 
 ngspice/src/frontend/numparam
 LGPLv2 or newer

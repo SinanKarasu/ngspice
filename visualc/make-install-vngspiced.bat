@@ -16,13 +16,10 @@ mkdir %dst%\lib\ngspice
 copy "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x86\Microsoft.VC140.OPENMP\vcomp140.dll" %dst%\bin\
 copy %cmsrc%\analog.cm %dst%\lib\ngspice\analog.cm
 copy %cmsrc%\digital.cm %dst%\lib\ngspice\digital.cm
-copy %cmsrc%\table.cm %dst%\lib\ngspice\table.cm
 copy %cmsrc%\xtraevt.cm %dst%\lib\ngspice\xtraevt.cm
 copy %cmsrc%\xtradev.cm %dst%\lib\ngspice\xtradev.cm
 copy %cmsrc%\spice2poly.cm %dst%\lib\ngspice\spice2poly.cm
 copy %cmsrc%\tlines.cm %dst%\lib\ngspice\tlines.cm
-copy xspice\verilog\ivlng.dll %dst%\lib\ngspice\ivlng.dll
-copy xspice\verilog\shim.vpi %dst%\lib\ngspice\ivlng.vpi
 
 if "%2" == "fftw" goto copy2
 if "%3" == "fftw" goto copy2
@@ -47,13 +44,10 @@ mkdir %dst%\lib\ngspice
 copy "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x64\Microsoft.VC140.OPENMP\vcomp140.dll" %dst%\bin\
 copy %cmsrc%\analog64.cm %dst%\lib\ngspice\analog.cm
 copy %cmsrc%\digital64.cm %dst%\lib\ngspice\digital.cm
-copy %cmsrc%\table64.cm %dst%\lib\ngspice\table.cm
 copy %cmsrc%\xtraevt64.cm %dst%\lib\ngspice\xtraevt.cm
 copy %cmsrc%\xtradev64.cm %dst%\lib\ngspice\xtradev.cm
 copy %cmsrc%\spice2poly64.cm %dst%\lib\ngspice\spice2poly.cm
 copy %cmsrc%\tlines64.cm %dst%\lib\ngspice\tlines.cm
-copy xspice\verilog\ivlng.dll %dst%\lib\ngspice\ivlng.dll
-copy xspice\verilog\shim.vpi %dst%\lib\ngspice\ivlng.vpi
 
 copy ..\..\libsndfile\bin\sndfile.dll  %dst%\bin\
 copy ..\..\libsamplerate\bin\samplerate.dll  %dst%\bin\
@@ -88,4 +82,3 @@ copy include\ngspice\cmtypes.h %dst%\share\ngspice\scripts\src\ngspice
 copy xspice\verilog\coroutine*.h %dst%\share\ngspice\scripts\src\ngspice
 copy xspice\vhdl\ghnggen %dst%\share\ngspice\scripts
 copy xspice\vhdl\ghdl_shim.* %dst%\share\ngspice\scripts\src
-copy xspice\vhdl\ghdl_vpi.c %dst%\share\ngspice\scripts\src

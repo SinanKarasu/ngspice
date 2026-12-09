@@ -3,7 +3,7 @@
 SUBDIRS = src man tests
 DIST_SUBDIRS = src man tests
 
-EXTRA_DIST = FAQ autogen.sh Stuarts_Poly_Notes  \
+EXTRA_DIST = atlas FAQ autogen.sh Stuarts_Poly_Notes  \
 		ANALYSES BUGS AUTHORS INSTALL \
 		DEVICES INTERNALS NEWS README README.tcl README.optran\
 		README.shared-xspice README.vdmos README_OSDI.md\

@@ -5,11 +5,11 @@ EXTRA_DIST = README examples icm xspice.c .gitignore \
              verilog/verilator_shim.cpp verilog/verilator_main.cpp \
              verilog/libvvp.def verilog/MSVC.CMD verilog/README.txt \
              vhdl/ghnggen \
-             vhdl/ghdl_shim.h vhdl/ghdl_shim.c vhdl/ghdl_vpi.c \
+             vhdl/ghdl_shim.h vhdl/ghdl_shim.c \
              tlines/msline_common.c tlines/msline_common.h \
              tlines/tline_common.c tlines/tline_common.h
 
-SUBDIRS = mif cm enh evt idn cmpp icm verilog vhdl
+SUBDIRS = mif cm enh evt idn cmpp icm verilog
 
 dist-hook:
 	rm -f "$(distdir)/icm/makedefs"
@@ -17,7 +17,7 @@ dist-hook:
 	rm -rf `find $(distdir)/icm -name .deps`
 	rm -rf `find $(distdir)/icm -name *.o`
 	rm -rf `find $(distdir)/icm -name *.cm`
-	for sub in analog digital spice2poly xtradev xtraevt table ; do \
+	for sub in analog digital spice2poly xtradev xtraevt ; do \
 	    rm -rf `find $(distdir)/icm/$$sub -name cmextrn.h`; \
 	    rm -rf `find $(distdir)/icm/$$sub -name cminfo.h`; \
 	    rm -rf `find $(distdir)/icm/$$sub -name udnextrn.h`; \
